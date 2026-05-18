@@ -1,0 +1,56 @@
+/* A lightweight "dashboard" look using your photos. */
+
+body.dashboard {
+  min-height: 100vh;
+  background:
+    linear-gradient(180deg, rgba(13, 17, 23, 0.75), rgba(13, 17, 23, 0.35)),
+    url("../images/background.jfif");
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(6px);
+}
+
+.section-bg {
+  position: relative;
+  overflow: hidden;
+}
+
+.section-bg::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: var(--card-bg);
+  background-size: cover;
+  background-position: center;
+  filter: saturate(1.05) contrast(1.05);
+  opacity: 0.38;
+  pointer-events: none;
+}
+
+.section-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.82),
+    rgba(255, 255, 255, 0.78)
+  );
+  pointer-events: none;
+}
+
+.section-bg > * {
+  position: relative;
+  z-index: 1;
+}
+
+.brand-logo {
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+}

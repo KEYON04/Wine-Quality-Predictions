@@ -5,3 +5,9 @@ joblib
 Django
 plotly
 requests
+reportlab
+gunicorn
+whitenoise
+dj-database-url
+psycopg2-binary
+python-dotenv

@@ -1,0 +1,28 @@
+{% extends "admin/change_list.html" %}
+
+{% block content_title %}
+  {{ block.super }}
+
+  <div style="margin: 12px 0 18px; padding: 12px; border: 1px solid var(--hairline-color, #ddd); border-radius: 8px; background: var(--body-bg, #fff);">
+    <div style="display:flex; gap:18px; flex-wrap: wrap;">
+      <div>
+        <div style="font-size: 12px; opacity: .75;">Total predictions</div>
+        <div style="font-size: 22px; font-weight: 700;">{{ total_predictions }}</div>
+      </div>
+
+      <div>
+        <div style="font-size: 12px; opacity: .75;">Predictions per wine</div>
+        <div style="display:flex; gap:12px; flex-wrap:wrap; margin-top: 4px;">
+          {% for row in counts_by_wine %}
+            <div style="padding: 4px 10px; border-radius: 999px; background: rgba(0,0,0,.06);">
+              <strong>{{ row.wine_type|title }}</strong>: {{ row.c }}
+            </div>
+          {% empty %}
+            <span style="opacity:.8;">No predictions yet.</span>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+{% endblock %}
+

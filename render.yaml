@@ -1,0 +1,43 @@
+# Render Blueprint: deploy web app + PostgreSQL with one click.
+# Docs: https://render.com/docs/blueprint-spec
+
+databases:
+  - name: wine-quality-db
+    plan: free
+    databaseName: wine_quality
+    user: wine_quality_user
+
+services:
+  - type: web
+    name: wine-quality-web
+    runtime: python
+    plan: free
+    buildCommand: bash build.sh
+    startCommand: cd web && gunicorn wine_quality_web.wsgi:application --bind 0.0.0.0:$PORT --workers 2 --timeout 120
+    healthCheckPath: /
+    autoDeploy: true
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.7"
+      - key: DJANGO_DEBUG
+        value: "false"
+      - key: DJANGO_SECRET_KEY
+        generateValue: true
+      - key: WEB_CONCURRENCY
+        value: "2"
+      - key: DATABASE_URL
+        fromDatabase:
+          name: wine-quality-db
+          property: connectionString
+      # Set these in the Render dashboard after deploy (Gmail app password recommended):
+      - key: EMAIL_HOST
+        value: smtp.gmail.com
+      - key: EMAIL_PORT
+        value: "587"
+      - key: EMAIL_USE_TLS
+        value: "true"
+      - key: DEFAULT_FROM_EMAIL
+        value: louiskeyon04@gmail.com
+      # Add in Render dashboard after deploy:
+      # EMAIL_HOST_USER=louiskeyon04@gmail.com
+      # EMAIL_HOST_PASSWORD=<gmail-app-password>

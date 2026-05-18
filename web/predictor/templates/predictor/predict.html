@@ -1,25 +1,15 @@
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Wine Quality Predictor</title>
-    <link
-      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
-      rel="stylesheet"
-    />
-  </head>
-  <body class="bg-light">
-    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
-      <div class="container">
-        <span class="navbar-brand">Wine Quality Predictor</span>
-      </div>
-    </nav>
+{% extends "base.html" %}
+{% load static %}
 
-    <main class="container py-4">
+{% block title %}Wine Quality Predictor{% endblock %}
+
+{% block content %}
       <div class="row g-4">
         <div class="col-lg-7">
-          <div class="card shadow-sm">
+          <div
+            class="card shadow-sm glass-card section-bg"
+            style="--card-bg: url('{% static 'predictor/images/form_bg.jfif' %}');"
+          >
             <div class="card-body">
               <h5 class="card-title mb-3">Enter wine measurements</h5>
 
@@ -116,45 +106,32 @@
         </div>
 
         <div class="col-lg-5">
-          <div class="card shadow-sm">
+          <div
+            class="card shadow-sm glass-card section-bg"
+            style="--card-bg: url('{% static 'predictor/images/result_bg.jfif' %}');"
+          >
             <div class="card-body">
               <h5 class="card-title mb-2">Result</h5>
 
               {% if prediction is not None %}
                 <div class="display-6 fw-semibold">{{ prediction|floatformat:2 }}</div>
                 <div class="text-muted">Predicted quality (0–10 scale)</div>
+                {% if saved_prediction and request.user.is_authenticated %}
+                  <div class="mt-3">
+                    <a class="btn btn-outline-dark btn-sm" href="{% url 'prediction_pdf' saved_prediction.pk %}">
+                      Download PDF report
+                    </a>
+                  </div>
+                {% endif %}
               {% else %}
                 <div class="text-muted">
                   Fill the form and click <strong>Predict quality</strong>.
                 </div>
               {% endif %}
 
-              <hr />
-              <div class="small text-muted">
-                Model loaded from: <code>{{ model_path }}</code>
-              </div>
             </div>
           </div>
 
-          <div class="alert alert-secondary mt-3">
-            Tip: If you want to retrain the model, run
-            <code>python -m src.train --data-dir data --wine-type both --out-dir artifacts</code>.
-          </div>
         </div>
       </div>
-    </main>
-
-    <script>
-      // Apply bootstrap classes to Django form widgets (simple enhancement)
-      for (const el of document.querySelectorAll("select, input")) {
-        if (!el.classList.contains("form-control") && el.tagName !== "SELECT") {
-          el.classList.add("form-control");
-        }
-        if (el.tagName === "SELECT") {
-          el.classList.add("form-select");
-        }
-      }
-    </script>
-  </body>
-</html>
-
+{% endblock %}
